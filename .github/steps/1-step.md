@@ -75,7 +75,7 @@ Copilot Chat 有三種模式,差別在於**你把多少決定權交給 AI**:
 > - 不要引用任何外部 CDN,必須能離線開啟
 >
 > 【檔案結構】
-> 根目錄下建立三個檔案:index.html、styles.css、app.js
+> 只建立根目錄的 index.html,並將所有 CSS 與 JavaScript 內嵌其中。
 >
 > 【功能需求】
 > 1. 輸入框 + 新增按鈕,可以新增待辦事項
@@ -83,7 +83,7 @@ Copilot Chat 有三種模式,差別在於**你把多少決定權交給 AI**:
 > 3. 每一筆待辦右邊有刪除按鈕,可以刪除該筆
 > 4. 底部顯示「未完成:N 項」
 > 5. 清單為空時,顯示提示文字「還沒有任何待辦事項,新增一個吧!」
-> 6. 資料存到 localStorage,重新整理頁面後資料還在
+> 6. 待辦事項只保存在目前頁面的記憶體中,重新整理後清空
 > 7. 輸入空白內容時不要新增
 >
 > 【介面需求】
@@ -109,7 +109,7 @@ Create a "To-Do List" web application in the root of this project with the follo
 - Do NOT reference any external CDN; it must work fully offline
 
 [File structure]
-Create exactly three files in the root: index.html, styles.css, app.js
+Create exactly one file in the root: index.html. Embed all CSS and JavaScript in it.
 
 [Features]
 1. A text input plus an "Add" button to create a to-do item
@@ -117,7 +117,7 @@ Create exactly three files in the root: index.html, styles.css, app.js
 3. Each item has a delete button on the right
 4. Show "Remaining: N" at the bottom
 5. When the list is empty, show a friendly empty-state message
-6. Persist data in localStorage so it survives a page refresh
+6. Keep to-do items in memory only; they reset when the page is refreshed
 7. Ignore submissions with empty/whitespace-only input
 
 [UI]
@@ -164,14 +164,14 @@ Agent 做完後,Chat 下方會出現 **Keep** / **Undo** 之類的按鈕。確�
 
 - [ ] 輸入文字按「新增」,項目出現在清單裡
 - [ ] 勾選項目,文字出現刪除線
-- [ ] **重新整理頁面(F5),資料還在** ← 這代表 localStorage 有正確運作
+- [ ] **重新整理頁面(F5),待辦事項會清空** ← 資料只存在目前頁面的記憶體中
 - [ ] 按刪除按鈕,項目消失
 - [ ] 底部的「未完成:N 項」數字會跟著變動
 - [ ] 清空所有項目後,出現「還沒有任何待辦事項,新增一個吧!」的提示
 
 > ❓ **有哪一項不對?** 不用自己動手改 —— 直接在 Chat 裡告訴 agent,例如:
 > ```prompt
-> 重新整理頁面後資料就不見了,請檢查 localStorage 的存取邏輯並修好。
+> 請把待辦清單改成重新整理後清空,並確認所有內容仍在 index.html 中。
 > ```
 > **讓 AI 修自己的 bug,這就是 Agent Mode 的日常用法。**
 
@@ -194,7 +194,7 @@ Step 2 我們會**專門練習**這些還原技巧,現在知道有這回事就�
 直接用解答檔,一樣可以推關:
 
 ```bash
-cp solutions/step-1/index.html solutions/step-1/styles.css solutions/step-1/app.js .
+cp solutions/step-1/index.html .
 ```
 
 (Windows 請用 Git Bash 執行,或直接在檔案總管裡拖曳複製。詳見 [solutions/README.md](https://github.com/{{full_repo_name}}/blob/main/solutions/README.md))
